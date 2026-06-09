@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當孩子長大以後｜成年監護．輔助宣告 家長資源手冊</title>
+<style>
+  :root{
+    --ink:#1f2d33;          /* 深墨綠灰：主文字 */
+    --ink-soft:#4a5c63;     /* 次要文字 */
+    --paper:#fbf7f0;        /* 暖白底 */
+    --paper-2:#f3ece0;      /* 卡片底 */
+    --line:#e2d7c5;         /* 分隔線 */
+    --sun:#e8893b;          /* 暖橘：行動、強調 */
+    --sun-deep:#cf6f28;
+    --leaf:#3d8b7d;         /* 沉穩綠：信任、自主 */
+    --leaf-deep:#2c6a5e;
+    --sky:#4a7ba6;          /* 藍：資訊 */
+    --warn-bg:#fdf3e3;
+    --warn-line:#e8c98a;
+    --tip-bg:#eaf3f0;
+    --shadow:0 2px 14px rgba(60,45,25,.07);
+    --shadow-lg:0 8px 36px rgba(60,45,25,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:
+      radial-gradient(circle at 82% 18%, rgba(232,137,59,.16), transparent 46%),
+      radial-gradient(circle at 12% 88%, rgba(61,139,125,.16), transparent 46%),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:64px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{
+    display:inline-block;
+    font-size:14px;letter-spacing:.18em;
+    color:var(--leaf-deep);font-weight:700;
+    border:1px solid var(--leaf);
+    border-radius:40px;padding:5px 16px;margin-bottom:26px;
+    background:rgba(255,255,255,.55);
+  }
+  h1.title{
+    font-size:clamp(30px,6vw,50px);
+    line-height:1.28;font-weight:800;letter-spacing:-.01em;
+    margin-bottom:20px;
+  }
+  h1.title .hl{color:var(--sun-deep)}
+  .lede{
+    font-size:clamp(17px,2.4vw,20px);
+    color:var(--ink-soft);max-width:620px;line-height:1.9;
+  }
+  .hero-meta{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .hero-meta span{
+    font-size:13.5px;color:var(--ink-soft);
+    background:rgba(255,255,255,.7);
+    border:1px solid var(--line);border-radius:8px;
+    padding:7px 13px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:30;
+    background:rgba(251,247,240,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{
+    display:flex;gap:6px;overflow-x:auto;
+    padding-top:11px;padding-bottom:11px;
+    scrollbar-width:none;
+  }
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{
+    flex:0 0 auto;font-size:14.5px;text-decoration:none;
+    color:var(--ink-soft);font-weight:600;
+    padding:7px 14px;border-radius:8px;white-space:nowrap;
+    transition:.2s;
+  }
+  nav.toc a:hover{background:var(--paper-2);color:var(--ink)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:54px 0;border-bottom:1px solid var(--line)}
+  .sec-num{
+    font-size:14px;font-weight:700;color:var(--sun);
+    letter-spacing:.14em;display:block;margin-bottom:8px;
+  }
+  h2{font-size:clamp(24px,4vw,32px);font-weight:800;line-height:1.35;margin-bottom:14px}
+  h3{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+  .sec-intro{color:var(--ink-soft);max-width:640px;margin-bottom:8px}
+  p{margin-bottom:14px}
+  strong{color:var(--ink);font-weight:700}
+  a.inline{color:var(--leaf-deep);text-decoration:underline;text-underline-offset:2px}
+
+  /* compare cards */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .ccard{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px 22px;box-shadow:var(--shadow);position:relative;
+  }
+  .ccard.guard{border-top:4px solid var(--sun)}
+  .ccard.assist{border-top:4px solid var(--leaf)}
+  .ccard h4{font-size:19px;margin-bottom:4px}
+  .ccard .tag{font-size:13px;font-weight:700;letter-spacing:.05em}
+  .ccard.guard .tag{color:var(--sun-deep)}
+  .ccard.assist .tag{color:var(--leaf-deep)}
+  .ccard ul{list-style:none;margin-top:14px}
+  .ccard li{padding:8px 0 8px 26px;position:relative;font-size:15.5px;border-top:1px dashed var(--line)}
+  .ccard li:first-child{border-top:none}
+  .ccard li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%}
+  .ccard.guard li::before{background:var(--sun)}
+  .ccard.assist li::before{background:var(--leaf)}
+
+  /* simple self-check picker */
+  .picker{margin-top:26px;background:var(--tip-bg);border:1px solid #cfe3dd;border-radius:16px;padding:26px 24px}
+  .picker h3{margin-top:0}
+  .picker .qrow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .picker button{
+    font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    border:1.5px solid var(--leaf);background:#fff;color:var(--leaf-deep);
+    border-radius:10px;padding:10px 18px;transition:.18s;
+  }
+  .picker button:hover{background:var(--leaf);color:#fff}
+  .picker button.sel{background:var(--leaf);color:#fff}
+  #pickerResult{
+    margin-top:8px;font-size:15.5px;line-height:1.85;
+    background:#fff;border-left:4px solid var(--leaf);border-radius:0 10px 10px 0;
+    padding:16px 18px;display:none;
+  }
+  #pickerResult.show{display:block}
+  #pickerResult b{color:var(--leaf-deep)}
+
+  /* steps timeline */
+  .steps{margin-top:30px;position:relative}
+  .step{
+    display:grid;grid-template-columns:54px 1fr;gap:18px;
+    padding-bottom:30px;position:relative;
+  }
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:26px;top:50px;bottom:-2px;
+    width:2px;background:linear-gradient(var(--sun),var(--line));
+  }
+  .step .dot{
+    width:54px;height:54px;border-radius:50%;
+    background:#fff;border:2px solid var(--sun);color:var(--sun-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;box-shadow:var(--shadow);z-index:2;
+  }
+  .step .body{padding-top:5px}
+  .step h4{font-size:18px;margin-bottom:5px}
+  .step p{font-size:15.5px;color:var(--ink-soft);margin-bottom:6px}
+  .step .meta{font-size:13.5px;color:var(--sun-deep);font-weight:600}
+
+  /* fact box */
+  .fact{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:14px;padding:18px 20px;margin:22px 0;
+  }
+  .fact .ic{font-size:22px;line-height:1.4}
+  .fact p{margin:0;font-size:15.5px}
+
+  /* checklist */
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .docs .item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;font-size:15px;display:flex;gap:11px;align-items:flex-start;
+    box-shadow:var(--shadow);
+  }
+  .docs .item .chk{color:var(--leaf);font-weight:800;flex:0 0 auto}
+
+  /* QA accordion */
+  .qa{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .qa details{border-top:1px solid var(--line)}
+  .qa details:first-child{border-top:none}
+  .qa summary{
+    cursor:pointer;list-style:none;padding:18px 22px;
+    font-weight:700;font-size:16.5px;display:flex;gap:12px;align-items:flex-start;
+    transition:.18s;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:hover{background:var(--paper-2)}
+  .qa summary .q{flex:0 0 auto;color:var(--sun-deep);font-weight:800}
+  .qa summary .arrow{margin-left:auto;color:var(--ink-soft);transition:.25s;flex:0 0 auto}
+  .qa details[open] summary .arrow{transform:rotate(180deg)}
+  .qa .ans{padding:0 22px 20px 50px;color:var(--ink-soft);font-size:15.5px;line-height:1.85}
+  .qa .ans p{margin-bottom:10px}
+
+  /* resource cards */
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .rcard{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .rcard h4{font-size:16.5px;margin-bottom:6px;color:var(--leaf-deep)}
+  .rcard p{font-size:14.5px;color:var(--ink-soft);margin-bottom:10px}
+  .rcard .links a{
+    display:inline-block;font-size:14px;text-decoration:none;
+    color:var(--sky);font-weight:600;margin-right:14px;
+    border-bottom:1px solid transparent;
+  }
+  .rcard .links a:hover{border-bottom-color:var(--sky)}
+
+  /* action plan */
+  .action{
+    background:linear-gradient(135deg,#fff7ee,#fdebd9);
+    border:1px solid var(--warn-line);border-radius:18px;
+    padding:30px 26px;margin-top:24px;
+  }
+  .action ol{margin-left:20px;margin-top:10px}
+  .action li{margin-bottom:12px;font-size:16px;padding-left:6px}
+  .action li strong{color:var(--sun-deep)}
+
+  /* footer */
+  footer{padding:48px 0 60px;background:var(--paper-2)}
+  footer .wrap{font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+  footer h2{font-size:20px;margin-bottom:14px;color:var(--ink)}
+  footer .disclaimer{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-top:16px;
+  }
+  .src{margin-top:18px}
+  .src details summary{cursor:pointer;font-weight:600;color:var(--ink-soft)}
+  .src ul{margin:10px 0 0 18px;font-size:13px}
+  .src li{margin-bottom:5px}
+  .src a{color:var(--sky);word-break:break-all}
+
+  @media(max-width:680px){
+    body{font-size:16px}
+    .compare,.docs,.res{grid-template-columns:1fr}
+    .step{grid-template-columns:44px 1fr;gap:14px}
+    .step .dot{width:44px;height:44px;font-size:17px}
+    .step:not(:last-child)::before{left:21px}
+    .qa .ans{padding-left:22px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">家長與照顧者．資源手冊</span>
+    <h1 class="title">當孩子<span class="hl">長大以後</span>，<br>誰來守護他的權益？</h1>
+    <p class="lede">
+      智能障礙的孩子成年了，簽約、領錢、看病、處理財產——這些「大人的事」該怎麼辦？
+      這份手冊用最白話的方式，帶你認識「監護宣告」與「輔助宣告」，
+      也提醒一件最重要的事：<strong>保護，不等於替他決定一切。</strong>
+    </p>
+    <div class="hero-meta">
+      <span>📖 給家長自學，也給機構同仁參考</span>
+      <span>🧭 含聲請步驟與文件清單</span>
+      <span>💬 14 題常見問答</span>
+      <span>✅ 一頁行動清單</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#why">為什麼要懂</a>
+    <a href="#two">兩種宣告</a>
+    <a href="#pick">我該選哪種</a>
+    <a href="#how">聲請五步驟</a>
+    <a href="#docs">要準備什麼</a>
+    <a href="#money">財產與補助</a>
+    <a href="#voice">尊重他的意願</a>
+    <a href="#noheir">找不到親屬</a>
+    <a href="#qa">常見問答</a>
+    <a href="#act">行動清單</a>
+    <a href="#res">資源連結</a>
+  </div>
+</nav>
+
+<!-- 1 為什麼 -->
+<section id="why">
+  <div class="wrap">
+    <span class="sec-num">01 — 先理解</span>
+    <h2>為什麼這件事，和我們家有關？</h2>
+    <p class="sec-intro">孩子小的時候，所有的事爸媽都能代簽、代辦。但法律上，一個人滿 18 歲就是「成年人」，原則上要自己對自己的法律行為負責。</p>
+    <p>對心智功能不受影響的人，這沒問題。但對中重度智能障礙的孩子來說，他可能<strong>看不懂合約、算不清金錢、無法判斷一筆交易對自己是好是壞</strong>。這時會出現兩種風險：</p>
+    <div class="fact">
+      <span class="ic">⚠️</span>
+      <p><strong>被佔便宜的風險：</strong>有心人士可能誘導他簽約、辦貸款、把財產或印章交出去。一旦簽了，法律上可能很難主張無效。</p>
+    </div>
+    <div class="fact" style="background:var(--tip-bg);border-color:#cfe3dd">
+      <span class="ic">🔒</span>
+      <p><strong>辦不了正事的風險：</strong>當孩子需要辦理一些重要事務、或在他無法自己表達時需要有人代為決定醫療與生活安排，若沒有合法的代理身分，家人反而綁手綁腳。</p>
+    </div>
+    <p>「監護宣告」與「輔助宣告」就是法律給家庭的兩道保護網——由法院正式認定孩子的狀況，並指定一位「監護人」或「輔助人」，在<strong>合法、受監督</strong>的範圍內協助他。</p>
+  </div>
+</section>
+
+<!-- 2 兩種宣告 -->
+<section id="two">
+  <div class="wrap">
+    <span class="sec-num">02 — 分清楚</span>
+    <h2>監護宣告 vs. 輔助宣告：差在哪？</h2>
+    <p class="sec-intro">最大的差別是「保護的強度」。一個是幾乎全面代理，一個是只在重要事項上把關。選錯了，可能保護過頭、也可能保護不足。</p>
+    <div class="compare">
+      <div class="ccard guard">
+        <span class="tag">保護強度：高</span>
+        <h4>監護宣告</h4>
+        <ul>
+          <li>適用於心智狀況較嚴重、<strong>幾乎無法自己處理事務或表達意思</strong>的人</li>
+          <li>受監護的人在法律上<strong>沒有行為能力</strong>，多數法律行為由監護人代為處理</li>
+          <li>監護人是孩子的「法定代理人」</li>
+          <li>處分不動產等重大財產，仍須<strong>另外經法院許可</strong></li>
+        </ul>
+      </div>
+      <div class="ccard assist">
+        <span class="tag">保護強度：中</span>
+        <h4>輔助宣告</h4>
+        <ul>
+          <li>適用於心智功能<strong>明顯不足、但還沒到完全無法判斷</strong>的人</li>
+          <li>大部分日常生活仍可<strong>自己決定</strong>，保有相當的自主</li>
+          <li>只有民法列出的<strong>特定重要行為</strong>（如借錢、做保證人、買賣或抵押重要財產、拋棄繼承等）才需輔助人同意</li>
+          <li>輔助人是「把關者」，不是全權代理人</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fact">
+      <span class="ic">💡</span>
+      <p><strong>一句話記住：</strong>監護是「替他做」，輔助是「陪他把關」。法院會依鑑定結果判斷孩子適合哪一種，甚至在過程中由監護改為輔助、或反過來。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 我該選哪種（互動） -->
+<section id="pick">
+  <div class="wrap">
+    <span class="sec-num">03 — 想一想</span>
+    <h2>我們家的孩子，比較接近哪一種？</h2>
+    <p class="sec-intro">這不是診斷工具，最終仍由法院依專業鑑定認定。但你可以先有個方向，方便和社工、律師討論。選一個最接近孩子日常狀況的描述：</p>
+    <div class="picker">
+      <h3>孩子處理「金錢與重要決定」的能力比較像？</h3>
+      <div class="qrow" id="pickerBtns">
+        <button data-r="guard">幾乎無法理解金錢、無法表達或判斷</button>
+        <button data-r="assist">懂一些、能表達想法，但容易被影響或算不清大筆金額</button>
+        <button data-r="none">大致都能自理，只是偶爾需要提醒</button>
+      </div>
+      <div id="pickerResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 五步驟 -->
+<section id="how">
+  <div class="wrap">
+    <span class="sec-num">04 — 怎麼辦</span>
+    <h2>聲請流程：從遞狀到生效，五個步驟</h2>
+    <p class="sec-intro">監護與輔助宣告的流程大致相同。整個過程通常需要 <strong>5 到 8 個月</strong>，可以自己辦，也可以委請律師或代書協助。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="dot">1</div>
+        <div class="body">
+          <h4>確認誰可以聲請</h4>
+          <p>本人、配偶、四親等內親屬、最近一年同居的其他親屬、檢察官、主管機關或社會福利機構，都可以當聲請人。家長當然在此列。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="dot">2</div>
+        <div class="body">
+          <h4>向「住所地」的法院遞狀</h4>
+          <p>向孩子住所地或現居地的地方法院（少年及家事法院）提出聲請。若孩子行動不便，選現居地法院，之後鑑定、開庭會方便許多。</p>
+          <p class="meta">聲請費：每件新臺幣 1,000 元；輔助宣告自 2025 年起部分法院調整為 1,500 元，請以受理法院公告為準。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="dot">3</div>
+        <div class="body">
+          <h4>法院安排精神鑑定</h4>
+          <p>這是關鍵步驟。法院會指定醫院，由精神科專科醫師（或具精神科經驗的醫師）當面鑑定孩子的心智狀況並出具報告。<strong>光有診斷證明或身心障礙證明還不夠</strong>，法官原則上仍需這份司法鑑定才能裁定。</p>
+          <p class="meta">鑑定費由聲請人依醫院通知繳納。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="dot">4</div>
+        <div class="body">
+          <h4>法院裁定、選定監護（輔助）人</h4>
+          <p>法院依鑑定結果裁定為監護或輔助宣告，並選定一位或數位監護（輔助）人，同時指定一位「會同開具財產清冊的人」相互監督。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="dot">5</div>
+        <div class="body">
+          <h4>到戶政登記，才正式生效</h4>
+          <p>拿到裁定確定證明後，要到戶政事務所辦理登記，才真正取得監護（輔助）人身分。監護人並須在裁定後 2 個月內，向法院陳報受監護人的財產清冊。</p>
+          <p class="meta">沒陳報財產清冊，就不能處分孩子的財產。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 文件 -->
+<section id="docs">
+  <div class="wrap">
+    <span class="sec-num">05 — 帶齊它</span>
+    <h2>聲請要準備哪些文件？</h2>
+    <p class="sec-intro">一次備齊，可以省下反覆補件的時間。各法院要求略有差異，建議事前打電話到法院家事服務中心確認。</p>
+    <div class="docs">
+      <div class="item"><span class="chk">✔</span><div><strong>聲請狀</strong>：寫明聲請原因、事實與證據</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>診斷證明書</strong>：醫院開立，載明心智狀況</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>戶籍謄本</strong>：孩子本人與聲請人的</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>親屬系統表</strong>：列出家庭親屬關係</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>身心障礙證明</strong>影本（如有）</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>家屬同意書</strong>：其他近親屬對人選的意見</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>聲請費</strong>：依法院公告金額</div></div>
+      <div class="item"><span class="chk">✔</span><div><strong>監護人選相關資料</strong>：擬擔任者的身分證明</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 財產與補助 -->
+<section id="money">
+  <div class="wrap">
+    <span class="sec-num">06 — 顧長遠</span>
+    <h2>孩子的財產與補助，怎麼安排？</h2>
+    <p class="sec-intro">許多家長最深的焦慮是：「我們不在了，孩子的錢誰來顧？會不會被騙光？」這裡有兩個常見工具，建議和監護規劃一起考慮。</p>
+
+    <h3>① 身心障礙者財產信託</h3>
+    <p>把財產交給可信賴的受託人（例如銀行），依契約約定<strong>定期撥款照顧孩子的生活、醫療、照顧費用</strong>。即使家長離世，這套機制仍會持續運作，避免一次性把大筆錢交給孩子或他人。</p>
+    <p>常見兩種型態：父母用<strong>孩子名下</strong>財產設信託照顧孩子（自益信託，不需繳贈與稅）；或父母用<strong>自己名下</strong>財產設信託照顧孩子（他益信託，須依規定申報贈與稅）。各縣市社會局與社家署設有身心障礙者財產信託專區，部分提供補助與諮詢。</p>
+    <div class="fact" style="background:var(--tip-bg);border-color:#cfe3dd">
+      <span class="ic">🏦</span>
+      <p>這是「雙老家庭」（年邁父母+成年身障子女）特別需要及早規劃的一塊。可洽各縣市社會局或中華民國智障者家長總會諮詢。</p>
+    </div>
+
+    <h3>② 身心障礙者生活補助（以桃園市為例）</h3>
+    <p>設籍當地、領有身心障礙證明且符合經濟條件者，可按月領取生活補助。資格與金額逐年公告，以下為近期桃園市標準供參，<strong>實際金額與門檻請以申辦時公告為準</strong>：</p>
+    <div class="docs">
+      <div class="item"><span class="chk">＄</span><div>家庭總收入平均每人每月未達當年度最低生活費 2.5 倍，且未超過平均消費支出 1.5 倍（115 年度約 39,960 元）</div></div>
+      <div class="item"><span class="chk">＄</span><div>全家存款及有價證券：1 人家庭上限約 200 萬元，每增 1 人加 25 萬元</div></div>
+      <div class="item"><span class="chk">＄</span><div>全家土地房屋價值合計有上限（依各縣市公告）</div></div>
+      <div class="item"><span class="chk">＄</span><div>不得與其他同性質生活扶助重複請領</div></div>
+    </div>
+    <div class="fact">
+      <span class="ic">📌</span>
+      <p><strong>提醒：</strong>設了信託、或孩子名下有財產，可能影響補助的資產審查結果。規劃信託前，最好先一起評估對補助資格的影響。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 尊重意願 -->
+<section id="voice">
+  <div class="wrap">
+    <span class="sec-num">07 — 最重要的事</span>
+    <h2>保護他，不等於替他決定一切</h2>
+    <p class="sec-intro">這是整份手冊最希望你帶走的觀念，也是現在身心障礙服務的核心方向——「支持性決策」。</p>
+    <p>台灣已將聯合國《身心障礙者權利公約》（CRPD）國內法化。公約強調：身心障礙者是<strong>自己人生的主人</strong>，享有與其他人平等的權利能力。即使需要協助，也應該盡量<strong>支持他自己做決定</strong>，而不是直接替他決定。</p>
+    <p>這對監護人、輔助人和家長的意義是：</p>
+    <div class="compare">
+      <div class="ccard assist">
+        <span class="tag">✦ 支持性決策（鼓勵）</span>
+        <h4>陪他一起想</h4>
+        <ul>
+          <li>用孩子能懂的方式（圖卡、簡單語句、實際選項）說明</li>
+          <li>給他時間表達偏好，問他「你想要哪一個」</li>
+          <li>從生活小事開始練習做選擇</li>
+          <li>把他的意願放進服務計畫與重大決定裡</li>
+        </ul>
+      </div>
+      <div class="ccard guard">
+        <span class="tag">✕ 替代決策（盡量避免）</span>
+        <h4>直接幫他決定</h4>
+        <ul>
+          <li>不問本人，所有事都由大人說了算</li>
+          <li>覺得「他聽不懂」就跳過說明</li>
+          <li>把方便管理擺在他的意願前面</li>
+          <li>只在必要、且窮盡支持後，才由監護人代為決定</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fact" style="background:var(--tip-bg);border-color:#cfe3dd">
+      <span class="ic">💚</span>
+      <p>監護（輔助）的法律保護，和尊重孩子的意願<strong>不衝突</strong>。好的監護人，是在守住安全底線的同時，盡可能讓孩子保有「自己的聲音」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 找不到親屬 -->
+<section id="noheir">
+  <div class="wrap">
+    <span class="sec-num">08 — 萬一沒有親人</span>
+    <h2>找不到合適的親屬時，誰能當監護人？</h2>
+    <p class="sec-intro">這是雙老家庭與獨居身障者最現實的擔憂。法律已留了出路。</p>
+    <p>法院選定監護（輔助）人時，除了親屬，也可以選定<strong>主管機關、社會福利機構，或其他適當的人</strong>。實務上，當法院找不到適當親屬時，會由社政主管機關或民間社福團體擔任，再由第一線社工人員執行監護職務。</p>
+    <div class="fact">
+      <span class="ic">⚖️</span>
+      <p><strong>注意：</strong>正在照顧孩子的<strong>機構本身、其負責人或受僱員工，原則上不能</strong>擔任所照顧個案的監護人，以避免球員兼裁判。這也是為什麼需要外部的監護人或主管機關介入。</p>
+    </div>
+    <p>如果你家正面臨「沒有適合親屬」的情況，可以及早向<strong>縣市社會局、在地身心障礙福利團體</strong>諮詢，了解委由社福團體擔任監護人的服務方案，並搭配財產信託，把長遠照顧的安排補齊。</p>
+  </div>
+</section>
+
+<!-- 9 QA -->
+<section id="qa">
+  <div class="wrap">
+    <span class="sec-num">09 — 你可能想問</span>
+    <h2>常見問答</h2>
+    <div class="qa">
+      <details>
+        <summary><span class="q">Q1</span> 一定要辦監護或輔助宣告嗎？不辦會怎樣？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>不是每個身障者都需要辦。如果孩子能處理自己的事，或家庭沒有財產、簽約等需求，未必要辦。但若孩子無法保護自己、有被詐騙或誤簽風險，或需要有人合法代為處理醫療、財產、補助等重要事務，宣告就能提供法律上的保護與代理身分。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q2</span> 有了身心障礙證明，是不是就等於辦了監護宣告？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>不是。兩者完全不同。身心障礙證明是社政體系認定的福利資格；監護（輔助）宣告是法院的法律裁定，會改變一個人的行為能力。聲請宣告時，法院原則上仍需要做司法精神鑑定，不會只憑身障證明就裁定。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q3</span> 整個流程要多久？要花多少錢？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>通常 5 到 8 個月。法律規定法官原則上要在 8 個月內辦完。費用包含聲請費（每件約 1,000 元，輔助宣告部分法院調整為 1,500 元）、鑑定費（依醫院收費），若委請律師或代書另計。請以受理法院的公告為準。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q4</span> 監護人可以隨便動孩子的財產嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>不行。監護人管理財產要為受監護人的利益，且須陳報財產清冊。處分不動產（買賣、設定抵押等）這類重大行為，<strong>必須另外經法院裁定許可</strong>，否則地政機關也不會辦理登記。制度設計就是要防止監護人濫用。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q5</span> 監護人一定要是一個人嗎？可以多人嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>法院可以選定一人或數人擔任監護（輔助）人，由他們一起或分工執行，彼此也有相互監督的效果。法院同時會指定「會同開具財產清冊的人」作為另一道把關。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q6</span> 輔助人可以替孩子決定所有事情嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>不行，這是最常見的誤解。受輔助宣告的人在大部分事情上和一般成年人一樣，可以自己決定。只有民法列出的特定重要行為（借錢、當保證人、買賣或抵押重要財產、拋棄繼承、打官司等）才需要輔助人同意。其餘的生活選擇，要尊重本人。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q7</span> 如果輔助人不同意，孩子想做的事就一定不能做嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>不一定。若該行為對受輔助宣告的人沒有不利之虞，而輔助人仍不同意，受輔助宣告的人可以直接向法院聲請許可後去做。制度保留了讓本人爭取自主的空間。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q8</span> 「意定監護」是什麼？和一般監護有何不同？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>意定監護是「自己先選好未來的監護人」。本人在還有判斷能力時，和信任的人簽契約，約定將來若自己失去行為能力，就由這個人擔任監護人。它<strong>必須經公證才生效</strong>，等到本人真的失能、由家人聲請監護宣告時，法院原則上會依約定選定這位受任人。對家長自己的老後規劃特別有用。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q9</span> 意定監護怎麼辦？貴嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>本人與受任人要<strong>親自一起</strong>到法院或民間公證人面前辦理公證，攜帶身分證件、印章、近期戶籍謄本；視情況可能需要診斷證明（證明本人意識清楚、有行為能力，常以 MMSE 達 26 分以上為參考）。若未約定報酬，公證費約 1 千多元；有約定報酬則依報酬總額計算。可隨時撤回或變更，但要重新公證。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q10</span> 智能障礙的孩子可以自己辦意定監護嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>意定監護需要本人「有完全行為能力、意識清楚」才能簽訂。若孩子的心智狀況已無法理解契約內容，通常就不適合走意定監護，而是由家人聲請（法定）監護或輔助宣告。意定監護反而更適合<strong>家長為自己</strong>的老後預作安排。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q11</span> 我們家找不到適合的親屬當監護人，怎麼辦？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>法院可以選定主管機關、社會福利機構或其他適當的人擔任。可向縣市社會局或在地身障福利團體諮詢委由社福團體擔任監護人的服務。要注意：正在照顧孩子的機構本身及其員工，原則上不能當所照顧個案的監護人。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q12</span> 監護人做不下去、或做不好，可以換嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>可以。監護（輔助）人若無法勝任，可主動向法院聲請辭任；其他利害關係人若發現監護人明顯不適任，也可以向法院聲請改定。在改定期間，法院可先停止原監護人的職務，必要時由當地社會福利主管機關暫代。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q13</span> 辦了宣告之後，孩子的補助會受影響嗎？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>宣告本身不直接決定補助資格，補助主要看身障證明與家庭經濟條件。但要留意：信託安排或孩子名下財產，可能影響資產審查。建議規劃財產與信託前，先評估對生活補助資格的影響，必要時向社會局諮詢。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q14</span> 身為機構同仁，家長來問我，我該怎麼協助？<span class="arrow">▾</span></summary>
+        <div class="ans"><p>你不需要、也不應該提供法律意見，但可以做三件事：一是用這份手冊幫家長建立基本概念、釐清監護與輔助的差別；二是引導家長到正確的資源（法院家事服務中心、社會局、身障福利團體、律師諮詢）；三是把 CRPD「支持性決策」的精神帶進日常服務，協助記錄並表達個案的偏好與意願，這對日後的監護安排與服務計畫都很有價值。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 行動清單 -->
+<section id="act">
+  <div class="wrap">
+    <span class="sec-num">10 — 開始行動</span>
+    <h2>給家長的一頁行動清單</h2>
+    <p class="sec-intro">不必一次做完。照順序，一步一步來。</p>
+    <div class="action">
+      <ol>
+        <li><strong>先評估需求：</strong>孩子是否真的需要宣告？是接近監護還是輔助？用上面第 3 段的小測試先有個方向。</li>
+        <li><strong>蒐集資料：</strong>準備診斷證明、戶籍謄本、身障證明、親屬系統表，列好家庭近親屬名單。</li>
+        <li><strong>諮詢專業：</strong>打電話到孩子住所地法院的家事服務中心問流程；複雜或涉及財產時，找家事律師或代書諮詢。</li>
+        <li><strong>同步想長遠：</strong>了解身心障礙者財產信託，評估「我們不在了之後」的安排；家長也可考慮為自己辦意定監護。</li>
+        <li><strong>確認補助：</strong>向縣市社會局確認孩子可申請的生活補助與服務，以及財產安排對資格的影響。</li>
+        <li><strong>把孩子放進來：</strong>無論辦哪一種，從現在開始練習用他能懂的方式，讓他表達偏好、參與和自己有關的決定。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 11 資源 -->
+<section id="res">
+  <div class="wrap">
+    <span class="sec-num">11 — 找誰幫忙</span>
+    <h2>實用資源連結</h2>
+    <div class="res">
+      <div class="rcard">
+        <h4>司法院 / 各地方法院</h4>
+        <p>監護、輔助宣告的聲請程序、書狀範例、家事服務中心諮詢。</p>
+        <div class="links"><a href="https://www.judicial.gov.tw/" target="_blank" rel="noopener">司法院全球資訊網 ↗</a></div>
+      </div>
+      <div class="rcard">
+        <h4>衛福部社家署．身障財產信託專區</h4>
+        <p>身心障礙者財產信託介紹、補助與相關資源。</p>
+        <div class="links"><a href="https://www.sfaa.gov.tw/SFAA/Pages/List.aspx?nodeid=936" target="_blank" rel="noopener">社家署信託專區 ↗</a></div>
+      </div>
+      <div class="rcard">
+        <h4>CRPD 身心障礙者權利公約資訊網</h4>
+        <p>支持性決策、自我決策與身障權利，附「易讀版」。</p>
+        <div class="links"><a href="https://crpd.sfaa.gov.tw/" target="_blank" rel="noopener">CRPD 資訊網 ↗</a></div>
+      </div>
+      <div class="rcard">
+        <h4>桃園市政府社會局．身障生活補助</h4>
+        <p>在地補助資格、應備文件與申辦窗口（外縣市請查當地社會局）。</p>
+        <div class="links"><a href="https://sab.tycg.gov.tw/cp.aspx?n=7356" target="_blank" rel="noopener">桃園社會局 ↗</a></div>
+      </div>
+      <div class="rcard">
+        <h4>中華民國智障者家長總會</h4>
+        <p>智能障礙者家庭支持、財產信託與權益倡議的全國性團體。</p>
+        <div class="links"><a href="https://www.papmh.org.tw/" target="_blank" rel="noopener">家長總會 ↗</a></div>
+      </div>
+      <div class="rcard">
+        <h4>法律扶助基金會</h4>
+        <p>符合資格者可申請免費或部分負擔的法律諮詢與訴訟扶助。</p>
+        <div class="links"><a href="https://www.laf.org.tw/" target="_blank" rel="noopener">法扶基金會 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>關於這份手冊</h2>
+    <p>本手冊為衛教與資源導引用途，以最白話的方式整理成年監護、輔助宣告、意定監護、財產信託與支持性決策的基本概念，幫助智能障礙者家長與機構同仁建立方向感。</p>
+    <div class="disclaimer">
+      <strong>請注意：</strong>本內容不構成法律意見。法律規定、費用標準與補助金額會隨時間與地區調整，文中數字（如聲請費、補助門檻）為查證當時的概況，<strong>實際辦理請以受理法院、公證人及各縣市主管機關的最新公告為準</strong>，並建議向家事律師、代書或社會局確認個別情況。
+    </div>
+    <div class="src">
+      <details>
+        <summary>資料來源（點開查看）</summary>
+        <ul>
+          <li>司法院全球資訊網；各地方法院監護／輔助宣告程序說明</li>
+          <li>新北地方法院公證業務：意定監護契約說明</li>
+          <li>法務部「意定監護契約參考範本」相關說明</li>
+          <li>衛福部社會及家庭署：身心障礙者財產信託專區</li>
+          <li>CRPD 身心障礙者權利公約資訊網（社家署）</li>
+          <li>桃園市政府社會局：身心障礙者生活補助</li>
+          <li>民法成年監護與輔助相關條文（第 14、15、15-2、1106、1106-1、1113-1 條等）</li>
+        </ul>
+        <p style="margin-top:8px;color:var(--ink-soft)">資料查證時間：2026 年 6 月。</p>
+      </details>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 自我評估小工具
+  (function(){
+    var btns = document.querySelectorAll('#pickerBtns button');
+    var box = document.getElementById('pickerResult');
+    var msg = {
+      guard: '<b>方向：偏向「監護宣告」。</b>孩子目前可能難以自己處理事務或表達意思，監護宣告能提供較全面的法律保護。建議備齊診斷證明，向住所地法院家事服務中心諮詢聲請流程，並同步規劃財產信託。提醒：最終仍由法院依精神鑑定認定。',
+      assist: '<b>方向：偏向「輔助宣告」。</b>孩子保有相當的自主能力，只在借錢、買賣重要財產、當保證人等特定行為需要把關。輔助宣告能保護他又不過度限制自主。記得日常生活仍要尊重他自己的決定。最終仍由法院依鑑定認定。',
+      none: '<b>方向：可能暫不需要宣告。</b>若孩子大致能自理，未必需要辦理宣告。可先觀察、加強生活中的支持性決策練習；若未來出現財產、簽約或被詐騙風險，再評估辦理。有疑問可向社會局或身障團體諮詢。'
+    };
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){x.classList.remove('sel')});
+        b.classList.add('sel');
+        box.innerHTML = msg[b.dataset.r];
+        box.classList.add('show');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
